@@ -192,6 +192,7 @@ JOURNEY RESET → DORMANT             ok      — resetJourney() called
 - Speech nod (0.62Hz): ±6.9° at full amplitude
 - Speech tilt (0.37Hz): ±6.9° at full amplitude
 - Lip closedness driver: `viseme_PP` fires when `openness < 0.55`
+- Planned upgrade (not built): lips driven by the spoken words, see `artifacts/surrogate-oracle/docs/lip-sync-from-words.md`
 - Blink: slow (speed=6) at rest, fast (speed=13) during speech, 20% double-blink
 
 ---

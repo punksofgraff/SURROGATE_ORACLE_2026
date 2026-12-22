@@ -36,7 +36,10 @@ Today the Oracle's mouth guesses a shape from the sound. We already know the wor
    It answers "when is this M?", never "what was said?". That is why it can be tiny and run in the browser.
    Pauses are free after a full stop, cheap at a comma, and expensive inside a phrase.
 4. **Phonemes to mouth keys.** Each phoneme has a shape, a size and a **hold** (how firmly it resists its neighbours).
-5. **Blend, slightly early.** The mouth runs 45 ms ahead of the audio. Shapes fade over about 55 ms, and lips take about 80 ms to come together.
+5. **One smooth curve, slightly early.** The mouth runs 45 ms ahead of the audio. Do not switch or cross-fade between shapes: that looked
+   choppy to the founder. Average where the sounds want the mouth over a short bell around "now" (about 34 ms for the jaw, 38 ms for lip
+   corners and pucker, 26 ms for the tongue). The bell is centred, so it adds no delay, but it needs about 0.12 s of look-ahead.
+   Then lay the closures on top, easing in over 130 ms and out over 160 ms.
 6. **Fall back softly.** If a stretch has no text yet, read the shape from the sound (sum the model's scores over groups of phonemes),
    then cross-fade to the words over 70 ms when they arrive.
 
@@ -47,6 +50,8 @@ Today the Oracle's mouth guesses a shape from the sound. We already know the wor
 - Widen those closures by taking time from the softer sounds beside them.
 - T, D, N, K, G barely shape the lips: hold 0.5, so the vowel next to them wins.
 - Before OO, W and OH the lips round early, during the consonant.
+- A closing sound shuts the mouth but keeps the rounding and the tongue around it ("few", "you buy"). Treating it as one whole pose erases the OO.
+- The jaw has a natural top speed. Shut to wide open in one or two frames is what reads as choppy.
 - Two-part vowels travel: AY, EY, OW, AW and OY each have a start shape and an end shape.
 - Vowel size follows stress, length and loudness. Weak syllables hardly move.
 - Nod on stressed vowels, blink near phrase starts. Moving the head off loudness alone looks mechanical.
@@ -108,18 +113,24 @@ The lore narration is the easiest first test: fixed audio, and its script is alr
 | Simulated, text after the word was already heard | 3 to 6 of 24 |
 | Size | about 43 KB gzipped, no packages |
 
-**Read this honestly:** the live numbers are simulations, not a real call. "Reached its shape" is measured from the pose data, for at
+**Read this honestly:** the live-stream rows are simulations. Only the text timing below comes from a real call. "Reached its shape" is measured from the pose data, for at
 least one frame. Spanish timing has not been tested. Nothing has been tried on the Oracle's 3D head.
 
-## The number to get first
+## Text timing, measured on a real live call
 
-How early does each word's text arrive before the word is heard? Log it on one real call. If text usually arrives late, hold playback
-about 0.4 s at the start of a reply. Without that number the live result is a guess.
+One live call with the test character, reported 2026-12-22:
+
+- Captions arrive **with** their sound, not ahead of it.
+- Once a reply is running, about 1.0 to 1.4 s of audio is buffered, so the words are known well before they are heard.
+- The first words have almost nothing in hand (0 to about 0.1 s).
+
+So **hold playback 0.3 to 0.4 s at the start of each reply**. Without that, the first words are mouthed from the sound alone.
+Log the same number on the Oracle's own call before trusting it here: it is one call, on another character.
 
 ## Done means
 
 - [ ] Every M, B, P in the lore narration closes the lips for at least one drawn frame, and every F, V shows lip on teeth
-- [ ] Text lead time logged on a real call
+- [ ] Text lead time logged on a real Oracle call, and the first words of a reply are mouthed from the words
 - [ ] Barge-in closes the mouth at once and the next reply starts clean
 - [ ] No hidden score text reaches the aligner
 - [ ] Frame rate on a real phone is no worse than before
